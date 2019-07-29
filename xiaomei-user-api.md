@@ -53,3 +53,32 @@ curl -X POST -H 'Content-type: application/json' http://123.56.219.148:8080/api/
 Result:
  - 修改完密码之后 自动重新登录 给了一个新的token 有效期是24h
  - ec = 1 验证码不对
+
+##### 更改用户信息
+Example
+~~~
+curl -X POST -H 'Content-type: application/json' http://123.56.219.148:8080/api/user/student/update --data '{"name":"xxx"}'
+~~~
+Params:
+- 可更改的字段
+~~~
+  phone              VARCHAR(20)  NOT NULL,
+  english_name       VARCHAR(20)           DEFAULT NULL,
+  chinese_name       VARCHAR(20)           DEFAULT NULL,
+  sex                TINYINT(1)   NOT NULL DEFAULT 0
+  COMMENT '0 未设置，1 男, 2女',
+  age                TINYINT(2)   NOT NULL DEFAULT -1,
+  english_learn_age  TINYINT(2)   NOT NULL DEFAULT -1,
+  birth_day          DATETIME              DEFAULT NULL,
+  profile            VARCHAR(255)          DEFAULT NULL,
+  portrait           VARCHAR(255)          DEFAULT NULL,
+  address            VARCHAR(255)          DEFAULT NULL,
+  email              VARCHAR(64)           DEFAULT NULL,
+~~~
+.....
+
+权限：需要学生用户登录
+
+Result:
+- ec = 0
+- ec = 403 未登录 权限不足
